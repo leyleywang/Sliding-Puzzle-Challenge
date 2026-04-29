@@ -20,7 +20,7 @@
                     <span id="current-moves" class="info-value">0</span>
                 </div>
                 <div class="info-item">
-                    <span class="info-label">最优步数</span>
+                    <span class="info-label">最优</span>
                     <span id="best-moves" class="info-value">-</span>
                 </div>
                 <div class="info-item">
@@ -33,6 +33,7 @@
         <main class="game-main">
             <div class="game-board-container">
                 <canvas id="game-canvas" class="game-canvas"></canvas>
+                
                 <div class="game-overlay" id="game-overlay">
                     <div class="level-complete-panel" id="level-complete">
                         <h2>关卡完成！</h2>
@@ -47,47 +48,56 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="level-select-overlay" id="level-select-overlay">
+                    <div class="level-select-panel">
+                        <div class="panel-header">
+                            <h2>选择关卡</h2>
+                            <button class="close-btn" id="close-level-select">&times;</button>
+                        </div>
+                        <div class="level-grid" id="level-list">
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <aside class="game-sidebar">
                 <div class="controls-panel">
-                    <h3>游戏控制</h3>
                     <div class="control-buttons">
                         <button id="start-ball-btn" class="primary-btn">发射能量球</button>
-                        <button id="reset-btn" class="secondary-btn">重置关卡</button>
-                        <button id="level-select-btn" class="secondary-btn">选择关卡</button>
+                        <div class="btn-row">
+                            <button id="reset-btn" class="secondary-btn">重置</button>
+                            <button id="level-select-btn" class="secondary-btn">选关</button>
+                        </div>
                     </div>
                 </div>
 
                 <div class="mechanics-panel">
-                    <h3>游戏机制</h3>
                     <div class="mechanic-item">
                         <div class="mechanic-icon portal-icon"></div>
                         <div class="mechanic-info">
                             <p class="mechanic-name">传送门</p>
-                            <p class="mechanic-desc">能量球会瞬间传送到配对的传送门</p>
+                            <p class="mechanic-desc">瞬间传送配对位置</p>
                         </div>
                     </div>
                     <div class="mechanic-item">
                         <div class="mechanic-icon one-way-icon"></div>
                         <div class="mechanic-info">
                             <p class="mechanic-name">单向块</p>
-                            <p class="mechanic-desc">能量球只能从箭头方向通过</p>
+                            <p class="mechanic-desc">仅箭头方向可通过</p>
                         </div>
                     </div>
                     <div class="mechanic-item">
                         <div class="mechanic-icon ice-icon"></div>
                         <div class="mechanic-info">
                             <p class="mechanic-name">冰面块</p>
-                            <p class="mechanic-desc">能量球会一直滑到边缘或障碍</p>
+                            <p class="mechanic-desc">滑行至边缘或障碍</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="levels-panel" id="levels-panel">
-                    <h3>选择关卡</h3>
-                    <div class="level-list" id="level-list">
-                    </div>
+                <div class="hint-panel">
+                    <p class="hint-text">提示：点击方块选中，用方向键或WASD移动方块</p>
                 </div>
             </aside>
         </main>

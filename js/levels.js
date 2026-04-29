@@ -32,12 +32,8 @@ export const LEVELS = [
             const grid = createEmptyGrid(6, 6);
             grid[2][0] = CELL_TYPES.START;
             grid[2][5] = CELL_TYPES.END;
-            for (let x = 0; x < 6; x++) {
-                if (x !== 2 && x !== 3) {
-                    grid[0][x] = CELL_TYPES.WALL;
-                    grid[5][x] = CELL_TYPES.WALL;
-                }
-            }
+            grid[1][4] = CELL_TYPES.WALL;
+            grid[3][4] = CELL_TYPES.WALL;
             return grid;
         })(),
         [
@@ -45,8 +41,8 @@ export const LEVELS = [
         ],
         { x: 0, y: 2 },
         { x: 5, y: 2 },
-        0,
-        '将水平长条方块移动到合适位置，连接起点和终点'
+        1,
+        '点击方块选中，按向上或向下键移动方块'
     ),
 
     new Level(
@@ -56,20 +52,16 @@ export const LEVELS = [
             const grid = createEmptyGrid(6, 6);
             grid[0][0] = CELL_TYPES.START;
             grid[5][5] = CELL_TYPES.END;
-            grid[1][2] = CELL_TYPES.WALL;
-            grid[2][2] = CELL_TYPES.WALL;
-            grid[3][3] = CELL_TYPES.WALL;
-            grid[4][3] = CELL_TYPES.WALL;
             return grid;
         })(),
         [
             { type: BLOCK_TYPES.HORIZONTAL_BAR, x: 0, y: 1 },
-            { type: BLOCK_TYPES.VERTICAL_BAR, x: 3, y: 2 }
+            { type: BLOCK_TYPES.VERTICAL_BAR, x: 4, y: 2 }
         ],
         { x: 0, y: 0 },
         { x: 5, y: 5 },
-        2,
-        '合理利用两个方块，连接对角起点和终点'
+        0,
+        '移动方块，清理出从起点到终点的路径'
     ),
 
     new Level(
@@ -77,24 +69,22 @@ export const LEVELS = [
         'L形挑战',
         (() => {
             const grid = createEmptyGrid(6, 6);
-            grid[0][2] = CELL_TYPES.START;
-            grid[5][3] = CELL_TYPES.END;
-            for (let y = 0; y < 6; y++) {
-                if (y !== 2 && y !== 3) {
-                    grid[y][2] = CELL_TYPES.WALL;
-                    grid[y][3] = CELL_TYPES.WALL;
-                }
-            }
+            grid[0][0] = CELL_TYPES.START;
+            grid[5][5] = CELL_TYPES.END;
+            grid[2][2] = CELL_TYPES.WALL;
+            grid[2][3] = CELL_TYPES.WALL;
+            grid[3][2] = CELL_TYPES.WALL;
+            grid[3][3] = CELL_TYPES.WALL;
             return grid;
         })(),
         [
-            { type: BLOCK_TYPES.L_SHAPE, x: 0, y: 0 },
-            { type: BLOCK_TYPES.L_SHAPE_ROTATED, x: 4, y: 0 }
+            { type: BLOCK_TYPES.L_SHAPE, x: 0, y: 2 },
+            { type: BLOCK_TYPES.L_SHAPE_ROTATED, x: 4, y: 2 }
         ],
-        { x: 2, y: 0 },
-        { x: 3, y: 5 },
-        3,
-        '使用L形方块连接垂直通道'
+        { x: 0, y: 0 },
+        { x: 5, y: 5 },
+        2,
+        '移动L形方块，绕过中间的墙'
     ),
 
     new Level(

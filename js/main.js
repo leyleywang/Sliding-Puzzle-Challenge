@@ -5,7 +5,7 @@ function initGame() {
     gameEngine.init('game-canvas');
     gameEngine.loadLevel(1);
     gameEngine.updateUI();
-    gameEngine.updateLevelList();
+    updateLevelList();
     gameEngine.render();
 
     setupButtonEvents();
@@ -39,9 +39,22 @@ function setupButtonEvents() {
     const levelSelectBtn = document.getElementById('level-select-btn');
     if (levelSelectBtn) {
         levelSelectBtn.addEventListener('click', () => {
-            const levelsPanel = document.getElementById('levels-panel');
-            if (levelsPanel) {
-                levelsPanel.style.display = levelsPanel.style.display === 'none' ? 'block' : 'none';
+            showLevelSelect();
+        });
+    }
+
+    const closeLevelSelectBtn = document.getElementById('close-level-select');
+    if (closeLevelSelectBtn) {
+        closeLevelSelectBtn.addEventListener('click', () => {
+            hideLevelSelect();
+        });
+    }
+
+    const levelSelectOverlay = document.getElementById('level-select-overlay');
+    if (levelSelectOverlay) {
+        levelSelectOverlay.addEventListener('click', (e) => {
+            if (e.target === levelSelectOverlay) {
+                hideLevelSelect();
             }
         });
     }
@@ -50,7 +63,7 @@ function setupButtonEvents() {
     if (nextLevelBtn) {
         nextLevelBtn.addEventListener('click', () => {
             if (gameEngine.nextLevel()) {
-                gameEngine.updateLevelList();
+                updateLevelList();
                 hideLevelComplete();
             }
         });
@@ -62,6 +75,50 @@ function setupButtonEvents() {
             gameEngine.resetLevel();
             hideLevelComplete();
         });
+    }
+}
+
+function updateLevelList() {
+    const levelList = document.getElementById('level-list');
+    if (!levelList) return;
+
+    levelList.innerHTML = '';
+
+    for (let i = 1; i <= 10; i++) {
+        const levelItem = document.createElement('div');
+        levelItem.className = 'level-item';
+        
+        if (gameState.isLevelCompleted(i)) {
+            levelItem.classList.add('completed');
+        }
+        
+        if (i === gameState.currentLevel) {
+            levelItem.classList.add('current');
+        }
+        
+        levelItem.textContent = i;
+        levelItem.addEventListener('click', () => {
+            gameEngine.loadLevel(i);
+            gameEngine.updateUI();
+            updateLevelList();
+            hideLevelSelect();
+        });
+        
+        levelList.appendChild(levelItem);
+    }
+}
+
+function showLevelSelect() {
+    const overlay = document.getElementById('level-select-overlay');
+    if (overlay) {
+        overlay.classList.add('active');
+    }
+}
+
+function hideLevelSelect() {
+    const overlay = document.getElementById('level-select-overlay');
+    if (overlay) {
+        overlay.classList.remove('active');
     }
 }
 
@@ -92,6 +149,7 @@ function showLevelComplete() {
     }
 
     gameEngine.stopAnimationLoop();
+    updateLevelList();
 }
 
 function hideLevelComplete() {
