@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能量通道 - 科技解谜游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">能量通道</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="info-label">关卡</span>
+                    <span id="current-level" class="info-value">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">步数</span>
+                    <span id="current-moves" class="info-value">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">最优步数</span>
+                    <span id="best-moves" class="info-value">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">评分</span>
+                    <span id="current-score" class="info-value">-</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="game-board-container">
+                <canvas id="game-canvas" class="game-canvas"></canvas>
+                <div class="game-overlay" id="game-overlay">
+                    <div class="level-complete-panel" id="level-complete">
+                        <h2>关卡完成！</h2>
+                        <div class="result-info">
+                            <p>使用步数：<span id="result-moves">0</span></p>
+                            <p>最优步数：<span id="result-best">0</span></p>
+                            <p>评分：<span id="result-score">-</span></p>
+                        </div>
+                        <div class="result-actions">
+                            <button id="next-level-btn">下一关</button>
+                            <button id="replay-btn">重玩</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="game-sidebar">
+                <div class="controls-panel">
+                    <h3>游戏控制</h3>
+                    <div class="control-buttons">
+                        <button id="start-ball-btn" class="primary-btn">发射能量球</button>
+                        <button id="reset-btn" class="secondary-btn">重置关卡</button>
+                        <button id="level-select-btn" class="secondary-btn">选择关卡</button>
+                    </div>
+                </div>
+
+                <div class="mechanics-panel">
+                    <h3>游戏机制</h3>
+                    <div class="mechanic-item">
+                        <div class="mechanic-icon portal-icon"></div>
+                        <div class="mechanic-info">
+                            <p class="mechanic-name">传送门</p>
+                            <p class="mechanic-desc">能量球会瞬间传送到配对的传送门</p>
+                        </div>
+                    </div>
+                    <div class="mechanic-item">
+                        <div class="mechanic-icon one-way-icon"></div>
+                        <div class="mechanic-info">
+                            <p class="mechanic-name">单向块</p>
+                            <p class="mechanic-desc">能量球只能从箭头方向通过</p>
+                        </div>
+                    </div>
+                    <div class="mechanic-item">
+                        <div class="mechanic-icon ice-icon"></div>
+                        <div class="mechanic-info">
+                            <p class="mechanic-name">冰面块</p>
+                            <p class="mechanic-desc">能量球会一直滑到边缘或障碍</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="levels-panel" id="levels-panel">
+                    <h3>选择关卡</h3>
+                    <div class="level-list" id="level-list">
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
